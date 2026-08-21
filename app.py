@@ -17,7 +17,7 @@ app = Flask(__name__)
 
 # Initialize speech recognizer
 recognizer = sr.Recognizer()
-
+speech_lock = threading.Lock()
 # Global engine initialization with error handling
 def get_engine():
     try:
@@ -33,19 +33,15 @@ def get_engine():
 
 # Function to speak audio with improved threading
 def speak(audio):
-    def run_speak():
-        engine = get_engine()
-        if engine:
-            try:
-                engine.say(audio)
-                engine.runAndWait()
-                engine.stop()
-            except Exception as e:
-                print(f"Speech error: {e}")
-    
-    thread = threading.Thread(target=run_speak)
-    thread.daemon = True
-    thread.start()
+    engine = get_engine()
+
+    if engine:
+        try:
+            engine.say(audio)
+            engine.runAndWait()
+            engine.stop()
+        except Exception as e:
+            print(f"Speech error: {e}")
 
 # Function to get current time
 def time():
@@ -203,13 +199,44 @@ def process():
     elif "wikipedia" in command or "search wikipedia" in command:
         try:
             speak("Searching Wikipedia...")
-            query = command.replace("wikipedia", "").replace("search", "").strip()
-            result = wikipedia.summary(query, sentences=3)
-            speak("According to Wikipedia")
-            response["response"] = result
+
+            query = command.replace("wikipedia", "")
+            query = query.replace("search", "")
+            query = query.strip()
+
+            if not query:
+                response["response"] = "Please tell me what you want to search."
+                speak("Please tell me what you want to search.")
+
+            else:
+                url = "https://en.wikipedia.org/api/rest_v1/page/summary/" + query.replace(" ", "_")
+
+                result = requests.get(
+                    url,
+                    headers={"User-Agent": "VoiceAssistant/1.0"},
+                    timeout=10
+                )
+
+            if result.status_code == 200:
+                data = result.json()
+
+                if "extract" in data:
+                    answer = data["extract"]
+
+                    response["response"] = answer
+                    speak(answer[:300])
+                else:
+                    response["response"] = "No information found on Wikipedia."
+                    speak("No information found on Wikipedia.")
+
+            else:
+                response["response"] = "I couldn't find that on Wikipedia."
+                speak("I couldn't find that on Wikipedia.")
+
         except Exception as e:
-            speak("I couldn't find anything on Wikipedia.")
-            response["response"] = "No results found on Wikipedia!"
+            print("Wikipedia Error:", repr(e))
+            response["response"] = f"Wikipedia error: {str(e)}"
+            speak("There was an error searching Wikipedia.")
             
     elif "weather" in command:
         city = command.replace("weather", "").replace("in", "").strip() or "Bhopal"
@@ -287,6 +314,61 @@ def process():
     elif "offline" in command or "exit" in command or "goodbye" in command:
         speak("Goodbye! Have a great day!")
         response["response"] = "Goodbye!"
+
+    elif (
+        command.startswith("who is") or
+        command.startswith("what is") or
+        command.startswith("where is") or
+        command.startswith("when was") or
+        command.startswith("tell me about")
+        ):
+        try:
+            speak("Let me search for that.")
+
+            query = command
+
+            prefixes = [
+                "who is",
+                "what is",
+                "where is",
+                "when was",
+                "tell me about"
+            ]
+
+            for prefix in prefixes:
+                if query.startswith(prefix):
+                    query = query.replace(prefix, "", 1).strip()
+                    break
+
+            url = "https://en.wikipedia.org/api/rest_v1/page/summary/" + query.replace(" ", "_")
+
+            result = requests.get(
+                url,
+                headers={"User-Agent": "VoiceAssistant/1.0"},
+                timeout=10
+            )
+
+            if result.status_code == 200:
+                data = result.json()
+
+                if data.get("extract"):
+                    answer = data["extract"]
+
+                    response["response"] = answer
+                    speak(answer[:300])
+
+                else:
+                    response["response"] = "I couldn't find an answer."
+                    speak("I couldn't find an answer.")
+
+            else:
+                response["response"] = "I couldn't find information about " + query
+                speak("I couldn't find that information.")
+
+        except Exception as e:
+            print("Question Error:", repr(e))
+            response["response"] = "Sorry, I couldn't find an answer."
+            speak("Sorry, I couldn't find an answer.")
         
     else:
         response["response"] = "I didn't understand that command. Please try again."
