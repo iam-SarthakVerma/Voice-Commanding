@@ -1,0 +1,531 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    overflow-x: hidden;
+}
+
+.main {
+    min-height: 100vh;
+    position: relative;
+    width: 100%;
+    background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
+    overflow: hidden;
+}
+
+/* Animated Background */
+.background-animation {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    z-index: 0;
+}
+
+.circle {
+    position: absolute;
+    border-radius: 50%;
+    background: linear-gradient(135deg, rgba(0, 188, 212, 0.1), rgba(138, 43, 226, 0.1));
+    animation: float 20s infinite ease-in-out;
+}
+
+.circle-1 {
+    width: 300px;
+    height: 300px;
+    top: 10%;
+    left: 10%;
+    animation-delay: 0s;
+}
+
+.circle-2 {
+    width: 200px;
+    height: 200px;
+    top: 50%;
+    right: 10%;
+    animation-delay: 5s;
+}
+
+.circle-3 {
+    width: 250px;
+    height: 250px;
+    bottom: 10%;
+    left: 50%;
+    animation-delay: 10s;
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translate(0, 0) scale(1);
+        opacity: 0.3;
+    }
+    50% {
+        transform: translate(50px, 50px) scale(1.1);
+        opacity: 0.6;
+    }
+}
+
+/* Header */
+.header {
+    z-index: 10;
+    text-align: center;
+    margin-bottom: 30px;
+    animation: fadeInDown 1s ease;
+}
+
+.logo-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 10px;
+}
+
+.logo-container i {
+    font-size: 50px;
+    background: linear-gradient(135deg, #00bcd4, #8a2be2);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: pulse 2s infinite;
+}
+
+.header h1 {
+    color: #fff;
+    font-size: 42px;
+    font-weight: 700;
+    text-shadow: 0 0 20px rgba(0, 188, 212, 0.5);
+}
+
+.tagline {
+    color: #a0a0a0;
+    font-size: 16px;
+    font-weight: 300;
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+}
+
+/* Voice Visualizer */
+.voice-visualizer {
+    position: relative;
+    width: 250px;
+    height: 250px;
+    margin: 30px 0;
+    z-index: 10;
+    animation: fadeIn 1s ease;
+}
+
+.wave-container {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.wave {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    border: 2px solid rgba(0, 188, 212, 0.3);
+    animation: ripple 3s infinite ease-out;
+}
+
+.wave:nth-child(2) { animation-delay: 0.6s; }
+.wave:nth-child(3) { animation-delay: 1.2s; }
+.wave:nth-child(4) { animation-delay: 1.8s; }
+.wave:nth-child(5) { animation-delay: 2.4s; }
+
+@keyframes ripple {
+    0% {
+        transform: scale(0.8);
+        opacity: 1;
+    }
+    100% {
+        transform: scale(1.5);
+        opacity: 0;
+    }
+}
+
+.assistant-icon {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 120px;
+    height: 120px;
+    background: linear-gradient(135deg, #00bcd4, #8a2be2);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 0 40px rgba(0, 188, 212, 0.6);
+    transition: all 0.3s ease;
+}
+
+.assistant-icon:hover {
+    transform: translate(-50%, -50%) scale(1.1);
+}
+
+.assistant-icon i {
+    font-size: 50px;
+    color: #fff;
+}
+
+.assistant-icon.active {
+    animation: voice-active 1s infinite;
+}
+
+@keyframes voice-active {
+    0%, 100% {
+        box-shadow: 0 0 40px rgba(0, 188, 212, 0.6);
+    }
+    50% {
+        box-shadow: 0 0 60px rgba(138, 43, 226, 0.8);
+    }
+}
+
+/* Status Display */
+.status-display {
+    z-index: 10;
+    margin: 20px 0;
+    padding: 15px 30px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 25px;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    animation: fadeIn 1s ease;
+}
+
+.status-display p {
+    color: #00bcd4;
+    font-size: 16px;
+    font-weight: 500;
+}
+
+/* Response Container */
+.response-container {
+    z-index: 10;
+    width: 90%;
+    max-width: 700px;
+    min-height: 120px;
+    max-height: 300px;
+    margin: 20px 0;
+    padding: 25px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 20px;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    overflow-y: auto;
+    animation: slideUp 0.5s ease;
+}
+
+.response-content {
+    color: #fff;
+    font-size: 16px;
+    line-height: 1.6;
+    text-align: center;
+}
+
+.response-content:empty::before {
+    content: "Your responses will appear here...";
+    color: #666;
+    font-style: italic;
+}
+
+/* Input Container */
+.input-container {
+    z-index: 10;
+    width: 90%;
+    max-width: 700px;
+    margin: 20px 0;
+    animation: slideUp 0.7s ease;
+}
+
+.input-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(255, 255, 255, 0.1);
+    padding: 10px;
+    border-radius: 50px;
+    backdrop-filter: blur(10px);
+    border: 2px solid rgba(0, 188, 212, 0.3);
+    transition: all 0.3s ease;
+}
+
+.input-wrapper:focus-within {
+    border-color: #00bcd4;
+    box-shadow: 0 0 20px rgba(0, 188, 212, 0.4);
+}
+
+#commandInput {
+    flex: 1;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: #fff;
+    font-size: 16px;
+    padding: 10px 20px;
+}
+
+#commandInput::placeholder {
+    color: #888;
+}
+
+.btn-send, .btn-voice {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    border: none;
+    background: linear-gradient(135deg, #00bcd4, #8a2be2);
+    color: #fff;
+    font-size: 18px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.btn-send:hover, .btn-voice:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 20px rgba(0, 188, 212, 0.6);
+}
+
+.btn-send:active, .btn-voice:active {
+    transform: scale(0.95);
+}
+
+.btn-voice.listening {
+    animation: voice-listening 1s infinite;
+}
+
+@keyframes voice-listening {
+    0%, 100% {
+        box-shadow: 0 0 20px rgba(255, 0, 0, 0.6);
+    }
+    50% {
+        box-shadow: 0 0 40px rgba(255, 0, 0, 0.9);
+    }
+}
+
+/* Quick Commands */
+.quick-commands {
+    z-index: 10;
+    display: flex;
+    gap: 15px;
+    margin: 20px 0;
+    flex-wrap: wrap;
+    justify-content: center;
+    animation: fadeIn 1.2s ease;
+}
+
+.quick-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    padding: 15px 20px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(0, 188, 212, 0.3);
+    border-radius: 15px;
+    color: #00bcd4;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(10px);
+}
+
+.quick-btn:hover {
+    background: rgba(0, 188, 212, 0.2);
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0, 188, 212, 0.3);
+}
+
+.quick-btn i {
+    font-size: 24px;
+}
+
+.quick-btn span {
+    font-size: 12px;
+    font-weight: 500;
+}
+
+/* Command History */
+.history-toggle {
+    z-index: 10;
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    padding: 12px 20px;
+    background: linear-gradient(135deg, #00bcd4, #8a2be2);
+    border-radius: 25px;
+    color: #fff;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+
+.history-toggle:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(0, 188, 212, 0.4);
+}
+
+.command-history {
+    z-index: 10;
+    position: fixed;
+    bottom: 80px;
+    right: 20px;
+    width: 300px;
+    max-height: 400px;
+    background: rgba(15, 12, 41, 0.95);
+    border-radius: 15px;
+    padding: 20px;
+    border: 1px solid rgba(0, 188, 212, 0.3);
+    backdrop-filter: blur(10px);
+    transition: all 0.3s ease;
+}
+
+.command-history.hidden {
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(20px);
+}
+
+.command-history h3 {
+    color: #00bcd4;
+    margin-bottom: 15px;
+    font-size: 18px;
+}
+
+.history-list {
+    max-height: 300px;
+    overflow-y: auto;
+    margin-bottom: 15px;
+}
+
+.history-item {
+    padding: 10px;
+    margin-bottom: 8px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 8px;
+    color: #fff;
+    font-size: 14px;
+    border-left: 3px solid #00bcd4;
+}
+
+.clear-history {
+    width: 100%;
+    padding: 10px;
+    background: rgba(255, 59, 48, 0.2);
+    border: 1px solid rgba(255, 59, 48, 0.5);
+    border-radius: 8px;
+    color: #ff3b30;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.clear-history:hover {
+    background: rgba(255, 59, 48, 0.3);
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Scrollbar Styling */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(135deg, #00bcd4, #8a2be2);
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(135deg, #8a2be2, #00bcd4);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .header h1 {
+        font-size: 32px;
+    }
+    
+    .voice-visualizer {
+        width: 200px;
+        height: 200px;
+    }
+    
+    .assistant-icon {
+        width: 100px;
+        height: 100px;
+    }
+    
+    .assistant-icon i {
+        font-size: 40px;
+    }
+    
+    .quick-commands {
+        gap: 10px;
+    }
+    
+    .quick-btn {
+        padding: 12px 15px;
+    }
+    
+    .command-history {
+        width: 90%;
+        right: 5%;
+    }
+}
